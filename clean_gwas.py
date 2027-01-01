@@ -16,6 +16,7 @@ print(risk["MAPPED_GENE"].dropna().sample(10, random_state= 1). tolist())
 #spliting the data
 
 def split_genes(cell: str) -> list[str]:
+    """Split a mapped-gene field on commas or spaced dashes and trim symbols."""
     parts= re.split(r"\s*,\s*|\s+-\s+",cell)
     return [p.strip() for p in parts if p.strip()]
 
